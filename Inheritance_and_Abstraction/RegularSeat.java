@@ -1,3 +1,7 @@
+package Inheritance_and_Abstraction;
+
+import Encapsulation.Seat;
+
 public class RegularSeat extends Seat {
 
     // A regular seat costs its base price.

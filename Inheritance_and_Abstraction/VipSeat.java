@@ -1,3 +1,7 @@
+package Inheritance_and_Abstraction;
+
+import Encapsulation.Seat;
+
 public class VipSeat extends Seat {
 
     // VIP seats cost extra on top of the base price.

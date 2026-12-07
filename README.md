@@ -1,60 +1,99 @@
-# Ticket Booking System (Java Console)
-IT-OOPROG21 Final Project
+# Ticket Booking - FINAL PROJECT IN IT-OOPROG21 
 
-**Members / Section:**  Joshua Bontuyan   BSIT 2A, Earl Adrian Manaba BSIT 2A
+*JOSHUA BONTUYAN*
+*EARL ADRIAN MANABA*
 
-## Features
-- Preloaded event (name, date, time) and 12 seats (4 VIP, 8 Regular) in a `Seat[]` array
-- Menu: View seats, Book seats, Cancel (optional), Exit
-- Book several seats in one booking (enter 0 to finish)
-- Ticket summary with event, date, time, each seat price and total
-- Rejects unknown seats, already-booked seats, duplicate seats, empty bookings, wrong menu numbers, and letters instead of numbers
+This example shows a user booking seats A1 and B1, then confirming cancellation of B1. The final summary keeps A1 and removes B1.
 
-## How to run
-```
-javac *.java
-java BookingApp
-```
+ TICKET BOOKING
+[1] View seats
+[2] Book seats
+[3] Cancel  booking
+[0] Exit
+Choose: 2
 
-## Class diagram
-```
-        <<interface>>
-         Bookable
-       + book()  + cancel()
-             ^
-             | implements
-     <<abstract>> Seat
-  - seatNumber, seatType, basePrice, booked
-  + abstract getPrice()
-  + book(), cancel(), displayInfo()
-        ^                 ^
-        |                 |
-   RegularSeat         VipSeat
-   getPrice()          getPrice() = base + 150
+Event: Avengers Doomsday: Final Showdown
+Date : December 18, 2026   Time: 3:00 PM
+---------------------------------------------
+SEAT   TYPE      PRICE         STATUS
+A1     VIP       PHP    500.00  Open
+A2     VIP       PHP    500.00  Open
+A3     VIP       PHP    500.00  Open
+A4     VIP       PHP    500.00  Open
+B1     Regular   PHP    250.00  Open
+B2     Regular   PHP    250.00  Open
+B3     Regular   PHP    250.00  Open
+B4     Regular   PHP    250.00  Open
+C1     Regular   PHP    250.00  Open
+C2     Regular   PHP    250.00  Open
+C3     Regular   PHP    250.00  Open
+C4     Regular   PHP    250.00  Open
+---------------------------------------------
+Enter a seat number (e.g. A1) one at a time. Enter 0 to finish.
+Seat number: A1
+Seat A1 added.
+Seat number: B1
+Seat B1 added.
+Seat number: 0
 
-   Event (name, date, time)       BookingApp (main, menu, workflow)
-```
+========== TICKET SUMMARY ==========
+Event: Avengers Doomsday: Final Showdown
+Date : December 18, 2026
+Time : 3:00 PM
+------------------------------------
+A1    VIP       PHP     500.00
+B1    Regular   PHP     250.00
+------------------------------------
+TOTAL               PHP     750.00
+Seats booked: 2
+====================================
 
-## Files and suggested split
-| File | Role | Suggested owner |
-|---|---|---|
-| Bookable.java | Interface |      |
-| Seat.java | Abstract parent |      |
-| RegularSeat.java | Child class |    |
-| VipSeat.java | Child class |      |
-| Event.java | Event details |      |
-| BookingApp.java | Main, menu, booking loop, summary |      |
+ TICKET BOOKING
+[1] View seats
+[2] Book seats
+[3] Cancel  booking
+[0] Exit
+Choose: 3
+Enter seat number to cancel: B1
+Confirm cancellation of seat B1? (Y/N): Y
+Booking for seat B1 cancelled. It is Open again.
 
-## OOP concepts
-| Concept | Where |
-|---|---|
-| Classes and constructors | `new VipSeat("A1", 350.00)` |
-| Encapsulation | private fields in `Seat`; status changed only by `book()` / `cancel()` |
-| Inheritance and abstraction | `Seat` -> `RegularSeat`, `VipSeat`; abstract `getPrice()` |
-| Polymorphism | `for (Seat s : seats) s.displayInfo();` |
-| Interface | `Bookable b = chosen[i]; b.book();` |
-| Program logic | arrays, menu loop, switch, input validation |
+========== TICKET SUMMARY ==========
+Event: Avengers Doomsday: Final Showdown
+Date : December 18, 2026
+Time : 3:00 PM
+------------------------------------
+A1    VIP       PHP     500.00
+------------------------------------
+TOTAL               PHP     500.00
+Seats booked: 1
+====================================
 
-## Contributions
-Joshua Bontuyan:  
-Earl Adrian Manaba: 
+Event: Avengers Doomsday: Final Showdown
+Date : December 18, 2026   Time: 3:00 PM
+---------------------------------------------
+SEAT   TYPE      PRICE         STATUS
+A1     VIP       PHP    500.00  Booked
+A2     VIP       PHP    500.00  Open
+A3     VIP       PHP    500.00  Open
+A4     VIP       PHP    500.00  Open
+B1     Regular   PHP    250.00  Open
+B2     Regular   PHP    250.00  Open
+B3     Regular   PHP    250.00  Open
+B4     Regular   PHP    250.00  Open
+C1     Regular   PHP    250.00  Open
+C2     Regular   PHP    250.00  Open
+C3     Regular   PHP    250.00  Open
+C4     Regular   PHP    250.00  Open
+---------------------------------------------
+
+ TICKET BOOKING
+[1] View seats
+[2] Book seats
+[3] Cancel  booking
+[0] Exit
+Choose: 0
+Thank you!.
+
+
+Entering `N` at the cancellation confirmation prompt leaves the seat booked and does not print a changed summary.
