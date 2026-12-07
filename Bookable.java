@@ -1,6 +1,8 @@
 public interface Bookable {
 
-      boolean book();
+    // Return true if the booking worked.
+    boolean book();
 
-       boolean cancel();
+    // Return true if the cancellation worked.
+    boolean cancel();
 }
