@@ -240,3 +240,5 @@ Seat A1 is still Open here, because each movie has its own seats.
 
 - **Joshua Bontuyan:** `Seat.java`, `Bookable.java`, `RegularSeat.java`, `VipSeat.java` (seat pricing, encapsulation, book and cancel logic)
 - **Earl Adrian Manaba:** `Event.java`, `BookingApp.java` (movie selection, menu, booking loop, cancel with confirmation, ticket summary, input checks)
+
+        
