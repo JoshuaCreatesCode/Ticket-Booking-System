@@ -58,8 +58,8 @@ public class BookingApp {
     private static void loadSampleData() {
         events = new Event[] {
             new Event("Avengers Doomsday: Final Showdown", "December 18, 2026", "3:00 PM"),
-            new Event("Spider-Man: Brand New Day", "December 19, 2026", "6:00 PM"),
-            new Event("Toy Story 5", "December 20, 2026", "1:00 PM")
+            new Event("Spider-Man: Brand New Day", "December 18, 2026", "6:00 PM"),
+            new Event("Toy Story 5", "December 19, 2026", "1:00 PM")
         };
 
         allSeats = new Seat[events.length][];
@@ -163,7 +163,7 @@ public class BookingApp {
         printTicketSummary(chosen, count, total);
     }
 
-    // Cancel one booking if that seat is currently booked.
+    // Cancel one booking after the user confirms, then show the updated summary.
     private static void cancelSeat() {
         System.out.print("Enter seat number to cancel: ");
         String input = sc.nextLine().trim().toUpperCase();
@@ -172,11 +172,42 @@ public class BookingApp {
             System.out.println("Seat " + input + " does not exist.");
             return;
         }
-        if (found.cancel()) {
-            System.out.println("Booking for seat " + input + " cancelled. It is Open again.");
-        } else {
+        if (!found.isBooked()) {
             System.out.println("Seat " + input + " is not booked. Nothing changed.");
+            return;
         }
+
+        System.out.print("Are you sure you want to cancel seat " + input + "? (Y/N): ");
+        String answer = sc.nextLine().trim().toUpperCase();
+        if (!answer.equals("Y") && !answer.equals("YES")) {
+            System.out.println("Cancellation stopped. Nothing changed.");
+            return;
+        }
+
+        found.cancel();
+        System.out.println("Booking for seat " + input + " cancelled. It is Open again.");
+        printBookedSummary();
+    }
+
+    // Print a ticket summary of every seat still booked for the current movie.
+    private static void printBookedSummary() {
+        Seat[] booked = new Seat[seats.length];
+        int count = 0;
+        double total = 0;
+        for (Seat seat : seats) {
+            if (seat.isBooked()) {
+                booked[count++] = seat;
+                total += seat.getPrice();
+            }
+        }
+
+        if (count == 0) {
+            System.out.println("No booked seats left for this movie.");
+            return;
+        }
+        System.out.println();
+        System.out.println("Updated ticket after cancellation:");
+        printTicketSummary(booked, count, total);
     }
 
     // Print the booked seats and the total amount.
