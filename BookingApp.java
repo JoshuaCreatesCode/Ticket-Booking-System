@@ -58,8 +58,8 @@ public class BookingApp {
     private static void loadSampleData() {
         events = new Event[] {
             new Event("Avengers Doomsday: Final Showdown", "December 18, 2026", "3:00 PM"),
-            new Event("Spider-Man: Brand New Day", "December 18, 2026", "6:00 PM"),
-            new Event("Toy Story 5", "December 19, 2026", "1:00 PM")
+            new Event("Spider-Man: Brand New Day", "December 19, 2026", "6:00 PM"),
+            new Event("Toy Story 5", "December 20, 2026", "1:00 PM")
         };
 
         allSeats = new Seat[events.length][];
