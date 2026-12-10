@@ -2,24 +2,21 @@ import java.util.Scanner;
 
 public class BookingApp {
 
-    // Reads what the user types in the console.
     private static final Scanner sc = new Scanner(System.in);
 
-    // All movies and their seats. Each movie has its own set of seats.
     private static Event[] events;
     private static Seat[][] allSeats;
 
-    // The movie the user is currently using.
+    
     private static Event event;
     private static Seat[] seats;
 
     public static void main(String[] args) {
         loadSampleData();
 
-        // The first thing the user sees: the movie list.
+        
         selectMovie();
 
-        // Keep showing the menu until the user chooses 0.
         boolean running = true;
         while (running) {
             System.out.println();
@@ -54,7 +51,6 @@ public class BookingApp {
         }
     }
 
-    // Create the movies and a separate set of seats for each one.
     private static void loadSampleData() {
         events = new Event[] {
             new Event("Avengers Doomsday: Final Showdown", "December 18, 2026", "3:00 PM"),
@@ -68,7 +64,6 @@ public class BookingApp {
         }
     }
 
-    // Create a fresh set of 12 seats (4 VIP, 8 Regular) for one movie.
     private static Seat[] createSeats() {
         return new Seat[] {
             new VipSeat("A1", 350.00),
@@ -85,8 +80,6 @@ public class BookingApp {
             new RegularSeat("C4", 250.00)
         };
     }
-
-    // Show the movies with their date and time, then let the user pick one.
     private static void selectMovie() {
         System.out.println();
         System.out.println(" NOW SHOWING ");
@@ -103,13 +96,12 @@ public class BookingApp {
             }
         }
 
-        // From here on, the rest of the program uses this movie and its seats.
+        
         event = events[choice - 1];
         seats = allSeats[choice - 1];
         System.out.println("You chose: " + event.getName());
     }
 
-    // Show event details and the current status of every seat.
     private static void viewSeats() {
         System.out.println();
         System.out.println("Event: " + event.getName());
@@ -122,7 +114,6 @@ public class BookingApp {
         System.out.println("---------------------------------------------");
     }
 
-    // Let the user choose seats, then book them and show the total cost.
     private static void bookSeats() {
         viewSeats();
         Seat[] chosen = new Seat[seats.length];
@@ -156,14 +147,13 @@ public class BookingApp {
 
         double total = 0;
         for (int i = 0; i < count; i++) {
-            Bookable bookable = chosen[i];   // book through the interface
+            Bookable bookable = chosen[i];   
             bookable.book();
             total += chosen[i].getPrice();
         }
         printTicketSummary(chosen, count, total);
     }
 
-    // Cancel one booking after the user confirms, then show the updated summary.
     private static void cancelSeat() {
         System.out.print("Enter seat number to cancel: ");
         String input = sc.nextLine().trim().toUpperCase();
@@ -189,7 +179,6 @@ public class BookingApp {
         printBookedSummary();
     }
 
-    // Print a ticket summary of every seat still booked for the current movie.
     private static void printBookedSummary() {
         Seat[] booked = new Seat[seats.length];
         int count = 0;
@@ -210,7 +199,6 @@ public class BookingApp {
         printTicketSummary(booked, count, total);
     }
 
-    // Print the booked seats and the total amount.
     private static void printTicketSummary(Seat[] chosen, int count, double total) {
         System.out.println();
         System.out.println("========== TICKET SUMMARY ==========");
@@ -228,7 +216,6 @@ public class BookingApp {
         System.out.println("====================================");
     }
 
-    // Find a seat in the current movie by its seat number.
     private static Seat findSeat(String number) {
         for (Seat seat : seats) {
             if (seat.getSeatNumber().equalsIgnoreCase(number)) {
@@ -237,8 +224,7 @@ public class BookingApp {
         }
         return null;
     }
-
-    // Check if a seat is already in the current booking.
+    
     private static boolean isAlreadyChosen(Seat[] chosen, int count, Seat seat) {
         for (int i = 0; i < count; i++) {
             if (chosen[i] == seat) {
@@ -248,7 +234,6 @@ public class BookingApp {
         return false;
     }
 
-    // Read a whole number safely. Letters return -1 instead of crashing.
     private static int readInt(String prompt) {
         System.out.print(prompt);
         String line = sc.nextLine().trim();
