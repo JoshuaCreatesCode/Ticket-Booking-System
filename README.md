@@ -24,9 +24,9 @@ A console program where the user picks a movie, views its seats, books one or mo
 Put all the `.java` files in one folder, then:
 
 javac *.java
-java BookingApp
+java Main
 
-In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` first, then compile and run `BookingApp`.
+In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` first, then compile and run `Main`.
 
 ## Files
 
@@ -37,7 +37,7 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
 | `RegularSeat.java` | Child class: price = base price |
 | `VipSeat.java` | Child class: price = base price + 150 |
 | `Event.java` | Holds a movie's name, date and time |
-| `BookingApp.java` | Main class: movie selection, menu, booking, cancel, summary |
+| `Main.java` | Main class: movie selection, menu, booking, cancel, summary |
 
 ## Class diagram
 
@@ -55,7 +55,7 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
    RegularSeat         VipSeat
    getPrice()          getPrice() = base + 150
 
-   Event (name, date, time)       BookingApp (main, menu, workflow)
+   Event (name, date, time)       Main (main, menu, workflow)
 
 ## OOP concepts
 
@@ -76,7 +76,7 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
 [1] Avengers Doomsday: Final Showdown
     Date: December 18, 2026   Time: 3:00 PM
 [2] Spider-Man: Brand New Day
-    Date: December 18, 2026   Time: 6:00 PM
+    Date: December 19, 2026   Time: 6:00 PM
 [3] Toy Story 5
     Date: December 20, 2026   Time: 1:00 PM
 Choose a movie: 1
@@ -115,7 +115,7 @@ C4     Regular   PHP    250.00  Open
 ### 3. Book seats and print the ticket summary
 
 Choose: 2
-Enter a seat number (e.g. A1) one at a time. Enter 0 to finish.
+Enter a seat number (e.g. A1 or a1) one at a time. Enter 0 to finish.
 Seat number: A1
 Seat A1 added.
 Seat number: A2
@@ -217,4 +217,4 @@ Seat A1 is still Open here, because each movie has its own seats.
 ## Contributions
 
 - **Joshua Bontuyan:** `Seat.java`, `Bookable.java`, `RegularSeat.java`, `VipSeat.java` (seat pricing, encapsulation, book and cancel logic)
-- **Earl Adrian Manaba:** `Event.java`, `BookingApp.java` (movie selection, menu, booking loop, cancel with confirmation, ticket summary, input checks)
+- **Earl Adrian Manaba:** `Event.java`, `Main.java` (movie selection, menu, booking loop, cancel with confirmation, ticket summary, input checks)

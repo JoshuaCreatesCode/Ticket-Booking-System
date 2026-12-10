@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class BookingApp {
+public class Main {
 
     private static final Scanner sc = new Scanner(System.in);
 
@@ -13,12 +13,12 @@ public class BookingApp {
 
     public static void main(String[] args) {
         loadSampleData();
-
-        
         selectMovie();
+        runMenu();
+    }
 
-        boolean running = true;
-        while (running) {
+    private static void runMenu() {
+        while (true) {
             System.out.println();
             System.out.println(" TICKET BOOKING ");
             System.out.println("[1] View seats");
@@ -43,8 +43,7 @@ public class BookingApp {
                     break;
                 case 0:
                     System.out.println("Thank you!.");
-                    running = false;
-                    break;
+                    return;
                 default:
                     System.out.println("Invalid menu number. Please choose 0-4.");
             }
@@ -119,7 +118,7 @@ public class BookingApp {
         Seat[] chosen = new Seat[seats.length];
         int count = 0;
 
-        System.out.println("Enter a seat number (e.g. A1) one at a time. Enter 0 to finish.");
+        System.out.println("Enter a seat number (e.g. A1 or a1) one at a time. Enter 0 to finish.");
         while (true) {
             System.out.print("Seat number: ");
             String input = sc.nextLine().trim().toUpperCase();
