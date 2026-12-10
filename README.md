@@ -23,10 +23,8 @@ A console program where the user picks a movie, views its seats, books one or mo
 
 Put all the `.java` files in one folder, then:
 
-```
 javac *.java
 java BookingApp
-```
 
 In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` first, then compile and run `BookingApp`.
 
@@ -43,7 +41,6 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
 
 ## Class diagram
 
-```
         <<interface>>
          Bookable
        + book()  + cancel()
@@ -59,7 +56,6 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
    getPrice()          getPrice() = base + 150
 
    Event (name, date, time)       BookingApp (main, menu, workflow)
-```
 
 ## OOP concepts
 
@@ -76,7 +72,6 @@ In jGRASP, compile `Bookable`, `Event`, `Seat`, `RegularSeat` and `VipSeat` firs
 
 ### 1. Start: choose a movie
 
-```
  NOW SHOWING 
 [1] Avengers Doomsday: Final Showdown
     Date: December 18, 2026   Time: 3:00 PM
@@ -94,11 +89,9 @@ You chose: Avengers Doomsday: Final Showdown
 [4] Choose another movie
 [0] Exit
 Choose: 
-```
 
 ### 2. View seats
 
-```
 Choose: 1
 
 Event: Avengers Doomsday: Final Showdown
@@ -118,11 +111,9 @@ C2     Regular   PHP    250.00  Open
 C3     Regular   PHP    250.00  Open
 C4     Regular   PHP    250.00  Open
 ---------------------------------------------
-```
 
 ### 3. Book seats and print the ticket summary
 
-```
 Choose: 2
 Enter a seat number (e.g. A1) one at a time. Enter 0 to finish.
 Seat number: A1
@@ -145,11 +136,9 @@ C1    Regular   PHP     250.00
 TOTAL               PHP   1,250.00
 Seats booked: 3
 ====================================
-```
 
 ### 4. Cancel one seat with confirmation, then the updated summary
 
-```
  TICKET BOOKING 
 [1] View seats
 [2] Book seats
@@ -174,30 +163,24 @@ A2    VIP       PHP     500.00
 TOTAL               PHP   1,000.00
 Seats booked: 2
 ====================================
-```
 
 Seat C1 is no longer in the summary, and the total changed from 1,250.00 to 1,000.00.
 
 ### 5. Say No to the confirmation
 
-```
 Choose: 3
 Enter seat number to cancel: A1
 Are you sure you want to cancel seat A1? (Y/N): N
 Cancellation stopped. Nothing changed.
-```
 
 ### 6. Cancel a seat that is not booked
 
-```
 Choose: 3
 Enter seat number to cancel: B1
 Seat B1 is not booked. Nothing changed.
-```
 
 ### 7. Errors while booking
 
-```
 Choose: 2
 Enter a seat number (e.g. A1) one at a time. Enter 0 to finish.
 Seat number: A1
@@ -209,18 +192,14 @@ Seat B2 added.
 Seat number: B2
 Seat B2 is already in this booking.
 Seat number: 0
-```
 
 ### 8. Wrong menu number
 
-```
 Choose: 9
 Invalid menu number. Please choose 0-4.
-```
 
 ### 9. Choose another movie (it has its own seats)
 
-```
 Choose: 4
 
  NOW SHOWING 
@@ -232,7 +211,6 @@ Choose: 4
     Date: December 20, 2026   Time: 1:00 PM
 Choose a movie: 3
 You chose: Toy Story 5
-```
 
 Seat A1 is still Open here, because each movie has its own seats.
 
