@@ -38,21 +38,19 @@ public abstract class Seat implements Bookable {
     }
 
     @Override
-    public boolean book() {
+    public void book() {
         if (booked) {
-            return false;
+            return;
         }
         booked = true;
-        return true;
     }
 
     @Override
-    public boolean cancel() {
+    public void cancel() {
         if (!booked) {
-            return false;
+            return;
         }
         booked = false;
-        return true;
     }
 
     public void displayInfo() {
